@@ -80,7 +80,7 @@ function vTeam(){const t=trie(),pr=t.filter(x=>x.f.niveau).length,al=aRelire().r
  return`<h1>Ton équipe</h1><p class="lead">Quatre rôles pour quatre tâches. Ce sont des programmes, pas de vraies personnes, et rien ne part sans toi.</p>
  <ol class="chemin"><li><b>Jasmine cherche</b><span>Les offres arrivent toutes seules.</span></li><li><b>Tu gardes une offre</b><span>Jasmine écrit la demande pour Gemini.</span></li><li><b>Gemini rédige</b><span>Tu colles la demande, puis tu rapportes sa réponse.</span></li><li><b>Tu valides</b><span>Tu relis, tu corriges et tu envoies.</span></li></ol>
  <ol class="team">
- ${M("ani","Ani","Elle cherche","Elle rassemble les offres et place en premier celles qui te ressemblent.","Travaille seule, dans Jasmine.",`${t.length} offres dans ta zone, ${pr} proches de toi.`,`<button class="btn small" data-act="seg" data-s="veille">Voir les offres</button>`)}
+ ${M("ani","Ani","Elle cherche","Elle relit les sites carrières quand tu ouvres Jasmine, et place en premier les offres qui te ressemblent.","Travaille seule, dans Jasmine.",`${t.length} offres dans ta zone, ${pr} proches de toi.`,`<button class="btn small" data-act="seg" data-s="veille">Voir les offres</button>`)}
  ${M("lilit","Lilit","Elle écrit","Elle adapte ton CV et ta lettre à l'offre, et choisit la présentation du CV.","Travaille dans Gemini, avec toi.",aEcrire().length?`${aEcrire().length} candidature${aEcrire().length>1?"s":""} à écrire.`:"Rien en attente.",aEcrire()[0]?`<button class="btn small" data-act="open" data-id="${h(aEcrire()[0].id)}">Écrire avec elle</button>`:"")}
  ${M("maro","Maro","Elle vérifie","Elle compare chaque texte à ton vrai parcours et signale ce qui semble inventé ou incomplet.","Relit dans Gemini, puis une seconde fois dans Jasmine.",al?`${al} conseil${al>1?"s":""} à lire.`:"Rien à signaler.",aRelire()[0]?`<button class="btn small" data-act="open" data-id="${h(aRelire()[0].id)}">Relire</button>`:"")}
  ${M("sevane","Sévane","Elle t'entraîne","Elle joue la recruteuse et t'aide à raconter tes réussites.","Travaille dans Gemini, à la voix si tu veux.",iv?`${iv} entretien${iv>1?"s":""} à préparer.`:"Prête quand tu veux.",`<button class="btn small" data-act="go" data-v="prep">M'entraîner</button>`)}
@@ -93,13 +93,13 @@ function pas(){return[["Vérifier mon profil",S.vu.profil,"profile",S.profile.ex
 function vPas(){const p=pas(),n=p.findIndex(x=>!x[1]);if(n<0)return"";return`<section class="pas"><h2>Tes premiers pas</h2><ol>${p.map((x,i)=>`<li class="${x[1]?"ok":i===n?"now":""}"><i aria-hidden="true">${x[1]?"✓":i+1}</i><div><b>${x[0]}</b>${i===n?`<p>${x[3]}</p><button class="btn small" data-act="go" data-v="${x[2]}">${x[2]==="quiz"&&S.qi>0?"Reprendre":"C'est parti"}</button>`:""}</div></li>`).join("")}</ol></section>`}
 const A2={
  qopt(d){const x=QZ[S.qi],r=S.qa[x.k]??={c:[],n:""};r.c??=[];const i=r.c.indexOf(d.o);if(x.m)i<0?r.c.push(d.o):r.c.splice(i,1);else r.c=i<0?[d.o]:[];save();document.querySelectorAll(".opt").forEach(b=>b.setAttribute("aria-pressed",r.c.includes(b.dataset.o)));$(".qnav .btn:not(.alt)").textContent=rep(x)?"Continuer":"Passer"},
- qnext(){S.qi++;if(S.qi>=QZ.length){S.qfini=nbRep()>0;appliquer()}save();go("quiz")},
+ qnext(){let fin=false;S.qi++;if(S.qi>=QZ.length){S.qfini=nbRep()>0;appliquer();fin=S.qfini}save();go("quiz");if(fin)fete()},
  qprev(){S.qi=Math.max(-1,S.qi-1);save();go("quiz")},
  qrestart(){S.qi=0;save();go("quiz")},qedit(d){S.qi=QZ.findIndex(x=>x.k===d.k);save();go("quiz")},
  qpriv(d){const x=QZ.find(y=>y.k===d.k);S.prive[d.k]=!isPriv(x);save();keep()},
  askproof:()=>toGemini(promptProof()),
  saveproof(){const t=$("#prf").value.trim(),r=parse(t).preuves||(t.length>40&&t.length<4000?clean(t):"");if(!r)return toast("Colle d'abord le résumé de Gemini.");S.profile.preuves=[S.profile.preuves,r].filter(Boolean).join("\n");save();keep();toast("Ajouté à tes réussites")},
- valid(){const a=get(cur);a.valid=true;save();keep();$("#e3").scrollIntoView();toast("Parfait. Il ne reste qu'à envoyer.")},
+ valid(){const a=get(cur);a.valid=true;save();keep();$("#e3").scrollIntoView();fete(14);toast("Parfait. Il ne reste qu'à envoyer.")},
  unphoto(){S.profile.photo="";save();keep()},photo:()=>$("#photo").click()
 };
 
@@ -141,7 +141,7 @@ const MARQUE=()=>`javascript:(()=>{let t='',p='',e='';const w=o=>{if(!o||typeof 
 function depuisLien(){if(!location.hash.startsWith("#offre="))return false;try{const d=JSON.parse(decodeURIComponent(location.hash.slice(7)));history.replaceState(null,"",location.pathname);const s=(x,n)=>typeof x==="string"?x.trim().slice(0,n):"",t=s(d.t,9000),l=url(s(d.l,1500));if(t.length<60)return false;const a=S.apps.find(x=>l&&x.lien===l)||add({annonce:t,poste:s(d.p,160),entreprise:s(d.e,90),lien:l,source:guess(l,t)});view="app";cur=a.id;return true}catch(_){history.replaceState(null,"",location.pathname);return false}}
 Object.assign(A2,{askalertes:()=>toGemini(promptAlertes()),askweb:()=>toGemini(promptWeb()),
  saveoffres(){const t=$("#offrep").value;if(!t.trim())return toast("Colle d'abord la réponse de Gemini.");const l=lireOffres(t),deja=new Set([...S.trouvees,...D.offres].map(o=>o.lien||o.id)),n=l.filter(o=>!deja.has(o.lien||o.id));if(!l.length)return toast("Aucune offre reconnue. Copie toute la réponse de Gemini, puis recolle-la.");S.trouvees=[...n,...S.trouvees].slice(0,150);save();seg="veille";age="all";sect="";go("offers");toast(n.length?`${n.length} offre${n.length>1?"s":""} ajoutée${n.length>1?"s":""}`:"Tu avais déjà ces offres.")},
- videoffres(){S.trouvees=[];save();keep()},
+ videoffres(){S.hidden.push(...S.trouvees.map(o=>o.id));S.trouvees=[];save();keep()},
  marque(){toast("Fais-le glisser vers ta barre de favoris.")},
  modele(d){const a=get(cur);a.modele=d.m;save();keep()},
  ville(){const v=$("#ville").value.trim();if(!v)return $("#ville").focus();S.ville=v.slice(0,50);S.zone="ville";save();keep()}});

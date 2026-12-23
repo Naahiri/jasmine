@@ -4,7 +4,7 @@ import json,re,html,os,sys,time,urllib.parse,urllib.request,concurrent.futures a
 from datetime import datetime,timezone,timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
-from entreprises import E
+from entreprises import E,OFFRES
 OUI=re.compile(r"\bcrm\b|fid[ée]lis|r[ée]tention|e-?\s?commerce|e-?shop|marketplace|marketing|digital|e-?mailing|newsletter|lifecycle|exp[ée]rience client|relation.? clients?|service.? clients?|customer (care|service|experience|success|support|relation)|communicat|assistant.{0,14}(export|adv)\b|administration des ventes|social media|community|r[ée]seaux sociaux|contenu|content|trafic|traffic|acquisition|influence|brand|chef.{0,8} de produit|chef.{0,8} de projet (web|digital|crm|market)|e-?merchandis",re.I)
 NON=re.compile(r"\bstage\b|stagiaire|\bintern(ship)?\b|altern(ance|ant)|apprenti|pr[áa]cticas|\bvie\b|\bhead\b|directeur|directrice|director|\bvp\b|vice.president|principal|\bstaff\b|engineer|ing[ée]nieur|d[ée]velopp(eur|euse)|developer|data (scien|engin|analy)|comptable|account executive|sales|commercial|juri|legal|vend(eur|euse)|conseiller|magasin|boutique|freelance|\bdesigner\b|paie|recrut|talent|finance|controller|contr[ôo]leur|entrep[ôo]t|warehouse|caviste|rider|beauty host|candidature spontan",re.I)
 SENIOR=re.compile(r"senior|\blead\b|responsable|\bmanager\b|expert",re.I)
@@ -33,18 +33,8 @@ def lire(k,s):
         return [(j["text"],j["categories"].get("location","")+" "+(j.get("country") or ""),iso(datetime.fromtimestamp(j["createdAt"]/1000,timezone.utc)),j["hostedUrl"],j["categories"].get("commitment",""),lambda j=j:j.get("descriptionPlain","")+"\n\n"+"\n\n".join(l["text"]+"\n"+txt(l["content"]) for l in j.get("lists",[]))) for j in json.loads(get(f"https://api.lever.co/v0/postings/{s}?mode=json"))]
     if k=="ashby":
         return [(j["title"],j.get("location","")+" "+" ".join(x.get("location","") for x in j.get("secondaryLocations") or []),p(j["publishedAt"]),j["jobUrl"],j.get("employmentType",""),lambda j=j:j.get("descriptionPlain","")) for j in json.loads(get(f"https://api.ashbyhq.com/posting-api/job-board/{s}"))["jobs"] if j.get("isListed",True)]
-    if k=="smart":
-        o=[];off=0
-        while off<500:
-            d=json.loads(get(f"https://api.smartrecruiters.com/v1/companies/{s}/postings?limit=100&country=fr&offset={off}"))
-            for j in d["content"]:
-                c=" ".join(f.get("valueLabel","") for f in j.get("customField",[]) if "contrat" in f.get("fieldLabel","").lower())
-                def de(ref=j["ref"]):
-                    a=json.loads(get(ref)).get("jobAd",{}).get("sections",{});return "\n\n".join(txt(v.get("text","")) for v in a.values() if isinstance(v,dict) and v.get("text"))
-                o.append((j["name"],j["location"].get("city","")+" "+j["location"].get("region","")+" France",p(j["releasedDate"]),f"https://jobs.smartrecruiters.com/{j['company']['identifier']}/{j['id']}",c,de))
-            off+=100
-            if off>=d.get("totalFound",0):break
-        return o
+    if k=="recruitee":
+        return [(j["title"],f'{j.get("city") or ""} {j.get("country") or ""}',p((j.get("published_at") or j["created_at"]).replace(" UTC","Z").replace(" ","T")),j["careers_url"],"",lambda j=j:txt((j.get("description") or "")+(j.get("requirements") or ""))) for j in json.loads(get(f"https://{s}.recruitee.com/api/offers/"))["offers"]]
 def ville(l):
     x=[re.sub(r"\s+"," ",y).strip(" ,") for y in l.split(";")];x=[y for y in x if y]
     y=next((y for y in x if IDF.search(y)),next((y for y in x if FR.search(y)),x[0] if x else ""))
@@ -110,7 +100,7 @@ def main():
         for f in cf.as_completed(fs):
             n=fs[f][0]
             try:ok+=f.result()
-            except Exception as x:ko.append(n);ok+=[o for o in avant if o["entreprise"]==n];print("Flux indisponible :",n,type(x).__name__,file=sys.stderr)
+            except Exception as x:ko.append(n);ok+=[o for o in avant if o["entreprise"]==n and not o.get("source")];print("Flux indisponible :",n,type(x).__name__,file=sys.stderr)
     if len(ko)==len(src):sys.exit("Aucun flux lisible, donnees.js n'est pas modifié.")
     lus=[]
     for n,f in(("France Travail",francetravail),("Adzuna",adzuna)):
@@ -126,7 +116,7 @@ def main():
         vu.add(k);u.append(o)
     ok=u
     ok=sorted({o["id"]:o for o in ok}.values(),key=lambda o:o["date"],reverse=True)
-    d=dict(maj=iso(datetime.now(timezone.utc)),suivies=len(src),sources=lus,entreprises=[dict(nom=e[0],secteur=e[1],texte=e[2],site=e[3],veille=bool(e[4])) for e in E],offres=ok)
+    d=dict(maj=iso(datetime.now(timezone.utc)),suivies=len(src),sources=lus,flux=[[e[0],e[1],*e[4]] for e in src],filtres=dict(oui=OUI.pattern,non=NON.pattern,senior=SENIOR.pattern,fr=FR.pattern,idf=IDF.pattern),entreprises=[dict(nom=e[0],secteur=e[1],texte=e[2],site=e[3],veille=bool(e[4]),offres=OFFRES.get(e[0],"")) for e in E],offres=ok)
     dest.write_text("window.JASMIN_DONNEES="+json.dumps(d,ensure_ascii=False).replace("</","<\\/")+";\n","utf-8")
     print(f"{len(ok)} offres, {len(src)-len(ko)}/{len(src)} flux lus")
 if __name__=="__main__":main()
