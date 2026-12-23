@@ -5,7 +5,7 @@
 <title>Jasmine, le tutoriel</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="theme.js?v=10"></script>
+<script src="theme.js?v=11"></script>
 <style>
 :root{color-scheme:light;--b:#c8102e;--p:#ffe6e9;--pied:#a50c25;--f:#fff8f8}:root[data-theme=sombre]{color-scheme:dark;--b:#6d0a1b;--p:#ffd3da;--pied:#4d0512;--f:#1b0a0e}
 *{box-sizing:border-box}html{overflow:hidden}
@@ -40,7 +40,7 @@ const L=[
 ["Vérifie ton profil","Il sert de base à tous tes CV et à toutes tes lettres.",["Relis tes expériences et tes diplômes","Ajoute ta photo si tu veux","Un nouveau CV ? Gemini remplit le profil avec toi"],"profile"],
 ["Fais connaissance avec ton équipe","Une vingtaine de questions, pour que Jasmine cherche à ta façon.",["Passe celles qui ne te plaisent pas","Arrête-toi quand tu veux, tout est gardé","Tu choisis ce que tu partages"],"quiz"],
 ["Ton équipe travaille, toi tu décides","Quatre rôles, dans Jasmine et dans Gemini.",["Masis cherche les offres, tout seul","Nané écrit et Maro vérifie, dans Gemini","Sevan te prépare aux entretiens","Tu valides, puis tu envoies"],"team"],
-["Chaque jour, une page te dit quoi faire","Ta branche grandit avec toi, et la prochaine action est juste en dessous.",["Un bouton rose : candidature à préparer","Une fleur blanche : candidature envoyée","Une fleur dorée : entretien","Une grenade : on te propose le poste"],"today"],
+["Chaque jour, une page te dit quoi faire","Chaque fleur est une candidature, avec le nom de l'entreprise. La prochaine action est juste en dessous.",["Rose : à préparer. Blanche : envoyée. Dorée : entretien. Grenade : on te propose le poste","Passe la souris sur une fleur, ou touche-la sur iPhone, pour voir où tu en es","Touche une couleur de la légende pour ne voir que cette étape"],"today","branche"],
 ["Touche « Actualiser », Masis relit tout","Il parcourt les sites carrières en quelques secondes et classe les offres pour toi.",["Il le fait aussi tout seul quand tu ouvres Jasmine","Trois pétales rouges : l'offre est très proche de toi","« Je la garde » prépare le dossier, « Pas pour moi » l'écarte"],"veille"],
 ["Sois parmi les premières","La « Tournée 24 h » ouvre chaque grand site avec les bons filtres.",["Choisis un métier","Commence par les super recruteurs de HelloWork","Les sites vus se cochent tout seuls"],"tour"],
 ["Postule directement aux entreprises","Beauté, mode, food, digital : chacune est présentée en une phrase.",["« Ses offres » ouvre sa page de recrutement","Pas d'offre pour toi ? « Lui écrire » prépare une candidature spontanée","Cherche un nom, ou ajoute le tien"],"firms"],
@@ -57,7 +57,7 @@ const L=[
 ];
 const $=x=>document.getElementById(x);let i=Math.min(L.length-1,Math.max(0,(+location.hash.slice(1)||1)-1));
 function show(){const nb=x=>x.replace(/« /g,"«\u00a0").replace(/ ([»:?!;])/g,"\u00a0$1"),[t,p,l,v,y]=JSON.parse(nb(JSON.stringify(L[i])));$("t").style.animation="none";void $("t").offsetWidth;$("t").style.animation="";$("t").innerHTML=`<h1>${t}</h1><p>${p}</p>${l.length?`<ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}${i===L.length-1?`<p style="margin-top:26px"><a class="b" href="index.html">Ouvrir Jasmine</a></p>`:""}`;
- $("s").className=v?"":"seul";$("f").innerHTML=v?`<iframe tabindex="-1" title="Aperçu" src="index.html?demo=${v}${y?"&y="+y:""}"></iframe>`:"";$("n").textContent=`${i+1} sur ${L.length}`;$("a").disabled=!i;$("b").hidden=i===L.length-1;history.replaceState(null,"","#"+(i+1));fit()}
+ $("s").className=v?"":"seul";$("f").innerHTML=v?`<iframe tabindex="-1" title="Aperçu" src="index.html?demo=${v}${y&&(y!=="branche"||innerWidth<=820)?"&y="+y:""}"></iframe>`:"";$("n").textContent=`${i+1} sur ${L.length}`;$("a").disabled=!i;$("b").hidden=i===L.length-1;history.replaceState(null,"","#"+(i+1));fit()}
 function fit(){const x=document.querySelector("iframe");if(!x)return;const m=innerWidth<=820,f=$("f"),w=m?390:1120;let H;if(!m){f.style.height="";const W=f.clientWidth;H=Math.min($("s").clientHeight-72,W*.68);f.style.height=H+"px"}else{f.style.height="";H=f.clientHeight}const k=f.clientWidth/w;x.style.width=w+"px";x.style.height=H/k+"px";x.style.transform=`scale(${k})`}
 const mv=d=>{const n=i+d;if(n<0||n>=L.length)return;i=n;show()};
 $("a").onclick=()=>mv(-1);$("b").onclick=()=>mv(1);addEventListener("resize",fit);

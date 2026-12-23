@@ -25,10 +25,14 @@ main{max-width:1140px;margin:auto;padding:38px 28px 90px;outline:0}
 .hero-in{max-width:1140px;margin:auto;padding:24px 28px 30px}
 .hero h1{font-size:54px}
 .hero p{color:var(--surband);margin-top:8px;max-width:60ch}
-.branch{display:block;width:100%;height:auto;margin-top:4px}
+.branch{overflow:visible;display:block;width:100%;height:auto;margin-top:4px}
 .branch g[role=button]{cursor:pointer}
-.legend{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:15px;color:var(--surband)}
-.legend span{display:flex;align-items:center;gap:7px}
+.legend{display:flex;gap:8px;margin:6px 0 0 -12px;flex-wrap:wrap;font-size:15px;color:var(--surband)}
+.legend button{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 13px;border:0;border-radius:99px;background:none;color:inherit;cursor:pointer;transition:background .2s}.legend button:hover:not(:disabled){background:#0000002e}.legend button[aria-pressed=true]{background:#fff;color:#930a20;font-weight:600}.legend button[aria-pressed=true] i{box-shadow:0 0 0 1.5px #930a20!important}.legend button:disabled{cursor:default}
+.hero .reste{font-size:15px}.reste .link{color:#fff;padding:4px 0}
+.branche{position:relative}.nom{fill:#fff;font-weight:600;font-family:"Schibsted Grotesk","Segoe UI",system-ui,sans-serif}.eveil .nom{animation:apparait .5s 1.9s ease-out both}.choisi .nom{text-decoration:underline}
+.fiche{position:absolute;z-index:3;width:280px;background:var(--carte);color:var(--ink);border-radius:3px 20px 3px 20px;padding:15px 18px;box-shadow:0 14px 34px -12px #30000a99;pointer-events:none;font-size:15px;line-height:1.4;animation:apparait .18s}.fiche.fixe{pointer-events:auto}
+.fiche b{display:block;font-size:17px;line-height:1.3}.fiche span{display:block}.fiche .ou{font-weight:600;margin-top:8px}.fiche .ou i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;box-shadow:0 0 0 1px var(--champ)}.fiche .btn{margin-top:12px;width:100%}
 .legend i{width:12px;height:12px;border-radius:50%}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--plein);color:#fff;border:0;border-radius:99px;padding:12px 24px;font-weight:600;cursor:pointer;text-decoration:none;min-height:48px;text-align:center}
 .btn:hover{background:var(--plein2)}
