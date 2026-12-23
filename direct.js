@@ -24,7 +24,7 @@ async function actualiser(auto){if(actu||DEMO)return;const F=D.flux||[],R=Object
  actu=null;const n=feed().filter(o=>NEUVES.has(o.id)).length;
  if(!saisie()&&["today","offers","team"].includes(view))keep();else peindreActu();
  if(!ok)toast("Les sites ne répondent pas. Vérifie ta connexion, puis réessaie.");else if(n)toast(`${n} nouvelle${n>1?"s":""} offre${n>1?"s":""} pour toi`);else if(!auto)toast("C'est à jour. Pas de nouvelle offre depuis ta dernière visite.")}
-const etatActu=()=>actu?`Pivoine lit les sites : ${actu.n} sur ${actu.total}`:D.maj?`Offres relues ${ago(D.maj)}`:"";
+const etatActu=()=>actu?`Naré lit les sites : ${actu.n} sur ${actu.total}`:D.maj?`Offres relues ${ago(D.maj)}`:"";
 const boutonActu=()=>`<div class="actu ${actu?"tourne":""}"><button class="btn alt small" data-act="actualiser" ${actu?"disabled":""}><svg viewBox="-13 -13 26 26" aria-hidden="true">${[0,72,144,216,288].map(r=>`<ellipse cy="-6.500" rx="3.400" ry="5.600" transform="rotate(${r})"/>`).join("")}</svg><span>Actualiser</span></button><span class="actu-t" role="status">${etatActu()}</span></div>`;
 function peindreActu(){document.querySelectorAll(".actu").forEach(x=>{x.classList.toggle("tourne",!!actu);x.querySelector("button").disabled=!!actu;x.querySelector(".actu-t").textContent=etatActu()})}
 function reprendreOffres(){const l=lsGet(OFF_K,null);if(l&&Array.isArray(l.offres)&&l.maj>(D.maj||"")){const noms=new Set((D.flux||[]).map(f=>f[0]));D.offres=[...l.offres.filter(o=>o&&noms.has(o.entreprise)&&Date.now()-new Date(o.date)<90*864e5),...D.offres.filter(o=>o.source)].sort((a,b)=>b.date.localeCompare(a.date));D.maj=l.maj}}
@@ -70,7 +70,7 @@ const CALME=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function fete(n=26){if(CALME)return;const b=document.createElement("div");b.className="fete";b.setAttribute("aria-hidden","true");for(let i=0;i<n;i++){const p=document.createElement("i");p.style.cssText=`left:${Math.random()*100}%;--x:${(Math.random()*160-80).toFixed(0)}px;--r:${(Math.random()*720-360).toFixed(0)}deg;--t:${(2.4+Math.random()*1.8).toFixed(2)}s;--d:${(Math.random()*.7).toFixed(2)}s;--s:${(.6+Math.random()*.9).toFixed(2)};background:${["#fff","#ffc2cc","#e0203c","#f5bd4f"][i%4]}`;b.append(p)}document.body.append(b);setTimeout(()=>b.remove(),5200)}
 function mot(){const s=S.apps.filter(a=>!a.example),T=today(),iv=s.find(a=>a.stage==="interview"&&a.interviewAt?.slice(0,10)>=T),env=s.filter(a=>a.sentAt),sem=env.filter(a=>a.sentAt>=weekStart()).length,j=Math.floor(Date.now()/864e5),au=l=>l[j%l.length];
  if(s.some(a=>a.stage==="offer"))return"Une grenade sur ta branche. Prends le temps d'en profiter avant de décider.";
- if(iv)return`Ton entretien${iv.entreprise?" chez "+iv.entreprise:""} approche. Mimosa peut t'entraîner dix minutes, à ton rythme.`;
+ if(iv)return`Ton entretien${iv.entreprise?" chez "+iv.entreprise:""} approche. Sevan peut t'entraîner dix minutes, à ton rythme.`;
  if(env.some(a=>a.sentAt===T))return"Tu as envoyé une candidature aujourd'hui. Le reste peut attendre demain.";
  if(sem>=S.goal)return"Ton objectif de la semaine est atteint. Tu as le droit de souffler.";
  if(aRelire().length)return au(["Un dossier t'attend, déjà écrit. Il ne manque que ton regard.","Relis à voix haute : si ça te ressemble, c'est bon."]);

@@ -209,4 +209,4 @@ html{scroll-padding-top:110px}
 }
 @media print{:root,:root[data-theme=sombre]{color-scheme:light}@page{size:A4;margin:0}body{background:#fff;padding:0}.top,.hero,#toast,.noprint{display:none!important}main{padding:0;max-width:none;margin:0}.sheet-wrap{margin:0;overflow:visible;height:auto!important}.a4{transform:none!important;box-shadow:none;width:210mm;min-height:0;padding:11.6mm 14.8mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.verveine{margin-bottom:20px}.verveine li{margin:8px 0}
+.maro{margin-bottom:20px}.maro li{margin:8px 0}
