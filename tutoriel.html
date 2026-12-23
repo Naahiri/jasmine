@@ -1,28 +1,30 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#fde6e9">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#c8102e">
 <title>Jasmine, le tutoriel</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="theme.js?v=8"></script>
 <style>
+:root{color-scheme:light;--b:#c8102e;--p:#ffe6e9;--pied:#a50c25;--f:#fff8f8}:root[data-theme=sombre]{color-scheme:dark;--b:#6d0a1b;--p:#ffd3da;--pied:#4d0512;--f:#1b0a0e}
 *{box-sizing:border-box}html{overflow:hidden}
-body{margin:0;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#fde6e9;color:#6f0a1c;font:400 19px/1.5 "Schibsted Grotesk","Segoe UI",system-ui,sans-serif;overflow:hidden}
+body{margin:0;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--b);color:#fff;font:400 19px/1.5 "Schibsted Grotesk","Segoe UI",system-ui,sans-serif;overflow:hidden}
 #s{display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,2fr);gap:48px;align-items:center;padding:36px 48px;min-height:0;outline:0}
 h1{font:400 clamp(34px,3.8vw,56px)/1.12 Marcellus,Palatino,serif;margin:0 0 18px;text-wrap:balance}
-p{margin:0 0 14px;color:#6b3441;max-width:44ch}
+p{margin:0 0 14px;color:var(--p);max-width:44ch}
 ul{margin:0;padding:0;list-style:none;max-width:44ch}
 li{padding:9px 0 9px 32px;position:relative}
-li::before{content:"";position:absolute;left:2px;top:16px;width:14px;height:14px;background:#e0203c;border-radius:0 100% 0 100%}
-#f{position:relative;overflow:hidden;border-radius:4px 34px 4px 34px;background:#fffafa;width:100%;box-shadow:0 0 0 1px #f1cfd5,0 30px 60px -36px #b5283f}
+li::before{content:"";position:absolute;left:2px;top:16px;width:14px;height:14px;background:#ffb9c4;border-radius:0 100% 0 100%}
+#f{position:relative;overflow:hidden;border-radius:4px 34px 4px 34px;background:var(--f);width:100%;box-shadow:0 0 0 1px #ffffff40,0 30px 60px -30px #30000a}
 iframe{border:0;transform-origin:0 0;position:absolute;left:0;top:0;pointer-events:none}
 #s.seul{grid-template-columns:minmax(0,720px);justify-content:center}
 #s.seul #f{display:none}
-footer{display:flex;align-items:center;gap:16px;padding:14px 48px calc(14px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #f1d5d9}
-button,.b{font:inherit;font-weight:600;border:0;border-radius:99px;min-height:48px;padding:10px 26px;cursor:pointer;background:#cf1733;color:#fff;text-decoration:none;display:inline-flex;align-items:center}
-button.p{background:none;color:#6f0a1c;box-shadow:inset 0 0 0 1.5px #dba3ad}button:disabled{opacity:.4;cursor:default}
-:focus-visible{outline:3px solid #6f0a1c;outline-offset:3px}
-#n{margin-left:auto;white-space:nowrap;color:#76505a}footer a.q{color:#76505a}
+footer{display:flex;align-items:center;gap:16px;padding:14px 48px calc(14px + env(safe-area-inset-bottom));background:var(--pied)}
+button,.b{font:inherit;font-weight:600;border:0;border-radius:99px;min-height:48px;padding:10px 26px;cursor:pointer;background:#fff;color:#a50c25;text-decoration:none;display:inline-flex;align-items:center}
+button.p{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff80}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #f5bd4f;outline-offset:3px}
+#n{margin-left:auto;white-space:nowrap;color:var(--p)}footer a.q{color:var(--p)}
 #t{animation:g .35s cubic-bezier(.2,.8,.3,1)}@keyframes g{from{opacity:0;transform:translateX(-14px)}}@media(prefers-reduced-motion:reduce){#t{animation:none}}
 @media(max-width:820px){body{font-size:17px}#s{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:18px;padding:22px 18px 16px;align-items:start}#s.seul{align-content:center}h1{font-size:31px;margin-bottom:10px}p{margin-bottom:6px}li{padding:4px 0 4px 26px}li::before{top:10px;width:12px;height:12px}#f{height:100%;max-width:390px;margin:auto}footer{padding:10px 18px calc(10px + env(safe-area-inset-bottom));gap:10px}button,.b{padding:10px 18px}}
 </style>
@@ -37,19 +39,20 @@ const L=[
 ["Ouvre ton espace avec ton code","Un code de liaison, et tout ton profil est déjà là.",["Sur iPhone : « Partager », puis « Sur l'écran d'accueil », et ouvre Jasmine depuis son icône","Colle ton code, touche « Ouvrir mon espace »","À faire une seule fois par appareil"],"accueil"],
 ["Vérifie ton profil","Il sert de base à tous tes CV et à toutes tes lettres.",["Relis tes expériences et tes diplômes","Ajoute ta photo si tu veux","Un nouveau CV ? Gemini remplit le profil avec toi"],"profile"],
 ["Fais connaissance avec ton équipe","Une vingtaine de questions, pour que Jasmine cherche à ta façon.",["Passe celles qui ne te plaisent pas","Arrête-toi quand tu veux, tout est gardé","Tu choisis ce que tu partages"],"quiz"],
-["Ton équipe travaille, toi tu décides","Quatre rôles, dans Jasmine et dans Gemini.",["Ani cherche les offres, toute seule","Lilit écrit et Maro vérifie, dans Gemini","Sévane te prépare aux entretiens","Tu valides, puis tu envoies"],"team"],
+["Ton équipe travaille, toi tu décides","Quatre rôles, dans Jasmine et dans Gemini.",["Pivoine cherche les offres, toute seule","Capucine écrit et Verveine vérifie, dans Gemini","Mimosa te prépare aux entretiens","Tu valides, puis tu envoies"],"team"],
 ["Chaque jour, une page te dit quoi faire","Ta branche grandit avec toi, et la prochaine action est juste en dessous.",["Un bouton rose : candidature à préparer","Une fleur blanche : candidature envoyée","Une fleur dorée : entretien","Une grenade : on te propose le poste"],"today"],
-["Touche « Actualiser », Ani relit tout","Elle parcourt les sites carrières en quelques secondes et classe les offres pour toi.",["Elle le fait aussi toute seule quand tu ouvres Jasmine","Trois pétales rouges : l'offre est très proche de toi","« Je la garde » prépare le dossier, « Pas pour moi » l'écarte"],"veille"],
+["Touche « Actualiser », Pivoine relit tout","Elle parcourt les sites carrières en quelques secondes et classe les offres pour toi.",["Elle le fait aussi toute seule quand tu ouvres Jasmine","Trois pétales rouges : l'offre est très proche de toi","« Je la garde » prépare le dossier, « Pas pour moi » l'écarte"],"veille"],
 ["Sois parmi les premières","La « Tournée 24 h » ouvre chaque grand site avec les bons filtres.",["Choisis un métier","Commence par les super recruteurs de HelloWork","Les sites vus se cochent tout seuls"],"tour"],
 ["Postule directement aux entreprises","Beauté, mode, food, digital : chacune est présentée en une phrase.",["« Ses offres » ouvre sa page de recrutement","Pas d'offre pour toi ? « Lui écrire » prépare une candidature spontanée","Cherche un nom, ou ajoute le tien"],"firms"],
 ["Une offre te plaît ailleurs ? Colle-la","Touche « J'ai trouvé une offre ».",["Copie tout le texte de l'annonce","Colle-le ici, avec le lien si tu l'as"],"new"],
-["Lilit prépare le dossier","Elle passe par Gemini. Un seul aller-retour suffit.",["Choisis les diplômes à citer","Touche « Copier et ouvrir Gemini », colle et envoie","Copie toute sa réponse et rapporte-la ici"],"app","e1"],
+["Capucine prépare le dossier","Elle passe par Gemini. Un seul aller-retour suffit.",["Choisis les diplômes à citer","Touche « Copier et ouvrir Gemini », colle et envoie","Copie toute sa réponse et rapporte-la ici"],"app","e1"],
 ["Relis, c'est toi qui décides","Ton CV et ta lettre sont adaptés à l'offre.",["Corrige ce que tu veux directement","Un message jaune t'indique ce qu'il faut vérifier","Touche « C'est bon pour moi » quand tout te plaît"],"app","e2"],
 ["Ton CV prend la bonne présentation","Jasmine conseille un modèle pour chaque offre.",["Sobre, Élégant ou Moderne : tu peux changer","Touche « Voir mon CV »","Puis « Enregistrer en PDF »"],"cv"],
 ["Rassemble aussi tes alertes","HelloWork, Indeed et LinkedIn t'écrivent, Gemini fait le tri.",["Crée tes alertes une seule fois","Touche « Lire mes alertes » et colle la demande dans Gemini","Rapporte sa réponse : les offres rejoignent ta liste"],"gemini"],
 ["Envoie et laisse Jasmine s'en souvenir","Après l'envoi, touche « C'est envoyé ».",["Ta fleur s'ouvre sur la branche","La relance est prévue sept jours plus tard, avec le message prêt"],"app:d1","e4"],
 ["Entraîne-toi avant l'entretien","Gemini joue la personne qui recrute.",["Réponds à voix haute avec le micro","Prépare tes réponses aux questions classiques"],"prep"],
 ["Ton téléphone et ton ordinateur se parlent","Commence sur l'un, continue sur l'autre.",["Une fois reliés, tout suit tout seul","« À jour partout » s'affiche en haut quand c'est enregistré","Tes données sont chiffrées : sans ton code, personne ne peut les lire"],"profile","backup"],
+["De jour comme de nuit","Jasmine s'éclaircit le matin et s'assombrit le soir, pour reposer tes yeux.",["Elle suit aussi le réglage de ton appareil","Touche la lune ou le soleil en haut pour changer","Dans « Profil », « Automatique » la laisse choisir"],"profile","apparence"],
 ["À toi de jouer","Une bonne candidature vaut mieux que dix envoyées à la va-vite. Commence par une offre qui te fait envie.",[],""]
 ];
 const $=x=>document.getElementById(x);let i=Math.min(L.length-1,Math.max(0,(+location.hash.slice(1)||1)-1));
