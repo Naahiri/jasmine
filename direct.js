@@ -24,7 +24,7 @@ async function actualiser(auto){if(actu||DEMO)return;const F=D.flux||[],R=Object
  actu=null;const n=feed().filter(o=>NEUVES.has(o.id)).length;
  if(!saisie()&&["today","offers","team"].includes(view))keep();else peindreActu();
  if(!ok)toast("Les sites ne répondent pas. Vérifie ta connexion, puis réessaie.");else if(n)toast(`${n} nouvelle${n>1?"s":""} offre${n>1?"s":""} pour toi`);else if(!auto)toast("C'est à jour. Pas de nouvelle offre depuis ta dernière visite.")}
-const etatActu=()=>actu?`Naré lit les sites : ${actu.n} sur ${actu.total}`:D.maj?`Offres relues ${ago(D.maj)}`:"";
+const etatActu=()=>actu?`Masis lit les sites : ${actu.n} sur ${actu.total}`:D.maj?`Offres relues ${ago(D.maj)}`:"";
 const boutonActu=()=>`<div class="actu ${actu?"tourne":""}"><button class="btn alt small" data-act="actualiser" ${actu?"disabled":""}><svg viewBox="-13 -13 26 26" aria-hidden="true">${[0,72,144,216,288].map(r=>`<ellipse cy="-6.500" rx="3.400" ry="5.600" transform="rotate(${r})"/>`).join("")}</svg><span>Actualiser</span></button><span class="actu-t" role="status">${etatActu()}</span></div>`;
 function peindreActu(){document.querySelectorAll(".actu").forEach(x=>{x.classList.toggle("tourne",!!actu);x.querySelector("button").disabled=!!actu;x.querySelector(".actu-t").textContent=etatActu()})}
 function reprendreOffres(){const l=lsGet(OFF_K,null);if(l&&Array.isArray(l.offres)&&l.maj>(D.maj||"")){const noms=new Set((D.flux||[]).map(f=>f[0]));D.offres=[...l.offres.filter(o=>o&&noms.has(o.entreprise)&&Date.now()-new Date(o.date)<90*864e5),...D.offres.filter(o=>o.source)].sort((a,b)=>b.date.localeCompare(a.date));D.maj=l.maj}}
