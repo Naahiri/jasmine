@@ -103,21 +103,9 @@ const A2={
  unphoto(){S.profile.photo="";save();keep()},photo:()=>$("#photo").click()
 };
 
-/* ---------- Modèles de CV ---------- */
-const MODELES={
- sobre:["Sobre","Noir sur blanc, sans photo. Le plus sûr quand un logiciel trie les candidatures."],
- elegant:["Élégant","Titres fins et couleur, avec ta photo si tu en as mis une. Pour la beauté, la mode et la food."],
- moderne:["Moderne","Tes résultats en premier, titres francs. Pour le digital et les agences."]};
+/* ---------- Langue et sites ---------- */
 const enAnglais=a=>{const t=" "+(a.annonce||"").toLowerCase()+" ",n=r=>(t.match(r)||[]).length;return n(/\b(the|and|you|with|our)\b/g)>2*n(/\b(le|la|les|et|vous|des)\b/g)+8};
 const PORTAIL=/smartrecruiters|workday|successfactors|taleo|icims|oraclecloud|avature|talentsoft|cegid|digitalrecruiters|hellowork|indeed|linkedin|apec\.fr|francetravail/i;
-function conseilCV(a){const f=firm(a.entreprise),x=[a.presentation,a.annonce].join(" "),sec=f?.secteur||(/cosm[ée]ti|beaut[ée]|maquillage|parfum|mode\b|luxe|joaill|g[âa]teau|p[âa]tiss|gastronom/i.test(x)?"beaute":/start-?up|saas|logiciel|agence|application|plateforme/i.test(x)?"digital":"");
- if(enAnglais(a))return["sobre","L'annonce est en anglais : la présentation sobre, sans photo, est la plus attendue."];
- if(PORTAIL.test(a.lien||""))return["sobre","Tu postules par un site ou un formulaire. Un logiciel peut lire ton CV avant une personne, la version sobre est la plus sûre."];
- if(["beaute","mode","food"].includes(sec))return["elegant","Dans cet univers, une présentation soignée compte. Elle reste facile à lire par un logiciel."];
- if(sec==="digital")return["moderne","Dans le digital, les résultats chiffrés passent en premier."];
- return["sobre","On connaît mal l'entreprise : la version sobre convient partout."]}
-const modele=a=>MODELES[a.modele]?a.modele:conseilCV(a)[0];
-
 /* ---------- Offres trouvées avec Gemini ---------- */
 const FORMAT=`Donne le résultat ainsi, une offre par ligne, sans rien ajouter avant ni après :
 [OFFRES]

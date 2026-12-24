@@ -5,7 +5,7 @@
 <title>Jasmine, le tutoriel</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="theme.js?v=11"></script>
+<script src="theme.js?v=12"></script>
 <style>
 :root{color-scheme:light;--b:#c8102e;--p:#ffe6e9;--pied:#a50c25;--f:#fff8f8}:root[data-theme=sombre]{color-scheme:dark;--b:#6d0a1b;--p:#ffd3da;--pied:#4d0512;--f:#1b0a0e}
 *{box-sizing:border-box}html{overflow:hidden}
@@ -35,22 +35,28 @@ button.p{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff80}butto
 <script>
 "use strict";
 const L=[
-["Trouver ton prochain poste, une offre à la fois","Jasmine réunit tes offres, tes CV, tes lettres et tes entretiens. Une équipe prépare le travail, et toi, tu as toujours le dernier mot.",["Deux minutes pour découvrir l'essentiel","Avance avec le bouton « Suivant »"],""],
+["Trouver ton prochain poste, une offre à la fois","Jasmine réunit tes offres, tes CV, tes lettres et tes entretiens. Une équipe prépare le travail, et toi, tu as toujours le dernier mot.",["Quelques minutes pour découvrir l'essentiel","Avance avec le bouton « Suivant »"],""],
 ["Ouvre ton espace avec ton code","Un code de liaison, et tout ton profil est déjà là.",["Sur iPhone : « Partager », puis « Sur l'écran d'accueil », et ouvre Jasmine depuis son icône","Colle ton code, touche « Ouvrir mon espace »","À faire une seule fois par appareil"],"accueil"],
-["Vérifie ton profil","Il sert de base à tous tes CV et à toutes tes lettres.",["Relis tes expériences et tes diplômes","Ajoute ta photo si tu veux","Un nouveau CV ? Gemini remplit le profil avec toi"],"profile"],
+["Vérifie ton profil","Il sert de base à tous tes CV et à toutes tes lettres.",["Relis tes expériences et tes diplômes","Ajoute ta photo","Dans « Ma façon d'écrire », colle une seule fois un message écrit par toi : tes lettres suivront ce ton"],"profile"],
 ["Fais connaissance avec ton équipe","Une vingtaine de questions, pour que Jasmine cherche à ta façon.",["Passe celles qui ne te plaisent pas","Arrête-toi quand tu veux, tout est gardé","Tu choisis ce que tu partages"],"quiz"],
 ["Ton équipe travaille, toi tu décides","Quatre rôles, dans Jasmine et dans Gemini.",["Masis cherche les offres, tout seul","Nané écrit et Maro vérifie, dans Gemini","Sevan te prépare aux entretiens","Tu valides, puis tu envoies"],"team"],
 ["Chaque jour, une page te dit quoi faire","Chaque fleur est une candidature, avec le nom de l'entreprise. La prochaine action est juste en dessous.",["Rose : à préparer. Blanche : envoyée. Dorée : entretien. Grenade : on te propose le poste","Passe la souris sur une fleur, ou touche-la sur iPhone, pour voir où tu en es","Touche une couleur de la légende pour ne voir que cette étape"],"today","branche"],
-["Touche « Actualiser », Masis relit tout","Il parcourt les sites carrières en quelques secondes et classe les offres pour toi.",["Il le fait aussi tout seul quand tu ouvres Jasmine","Trois pétales rouges : l'offre est très proche de toi","« Je la garde » prépare le dossier, « Pas pour moi » l'écarte"],"veille"],
+["Touche « Actualiser », Masis relit tout","Il parcourt les sites carrières en quelques secondes et classe les offres pour toi.",["Il le fait aussi tout seul quand tu ouvres Jasmine","Trois pétales rouges : l'offre est très proche de toi","« Je la garde » la met de côté pour l'écrire, « Pas pour moi » l'écarte"],"veille"],
 ["Sois parmi les premières","La « Tournée 24 h » ouvre chaque grand site avec les bons filtres.",["Choisis un métier","Commence par les super recruteurs de HelloWork","Les sites vus se cochent tout seuls"],"tour"],
 ["Postule directement aux entreprises","Beauté, mode, food, digital : chacune est présentée en une phrase.",["« Ses offres » ouvre sa page de recrutement","Pas d'offre pour toi ? « Lui écrire » prépare une candidature spontanée","Cherche un nom, ou ajoute le tien"],"firms"],
 ["Une offre te plaît ailleurs ? Colle-la","Touche « J'ai trouvé une offre ».",["Copie tout le texte de l'annonce","Colle-le ici, avec le lien si tu l'as"],"new"],
 ["Nané prépare le dossier","Elle passe par Gemini. Un seul aller-retour suffit.",["Choisis les diplômes à citer","Touche « Copier et ouvrir Gemini », colle et envoie","Copie toute sa réponse et rapporte-la ici"],"app","e1"],
 ["Relis, c'est toi qui décides","Ton CV et ta lettre sont adaptés à l'offre.",["Corrige ce que tu veux directement","Un message jaune t'indique ce qu'il faut vérifier","Touche « C'est bon pour moi » quand tout te plaît"],"app","e2"],
-["Ton CV prend la bonne présentation","Jasmine conseille un modèle pour chaque offre.",["Sobre, Élégant ou Moderne : tu peux changer","Touche « Voir mon CV »","Puis « Enregistrer en PDF »"],"cv"],
+["Ton CV prend la bonne présentation","Sept modèles, avec une ou deux zones. Jasmine en conseille un pour chaque offre.",["Ajoute ta photo et choisis ta couleur","Une seule colonne pour les grands sites, deux zones quand une personne te lit en premier","Touche « Enregistrer en PDF »"],"cv&m=signature"],
 ["Rassemble aussi tes alertes","HelloWork, Indeed et LinkedIn t'écrivent, Gemini fait le tri.",["Crée tes alertes une seule fois","Touche « Lire mes alertes » et colle la demande dans Gemini","Rapporte sa réponse : les offres rejoignent ta liste"],"gemini"],
-["Envoie et laisse Jasmine s'en souvenir","Après l'envoi, touche « C'est envoyé ».",["Ta fleur s'ouvre sur la branche","La relance est prévue sept jours plus tard, avec le message prêt"],"app:d1","e4"],
+["Écris plusieurs dossiers d'un coup","Garde tes offres, puis touche « Écrire les dossiers ».",["Jusqu'à trois CV et lettres en un seul aller-retour avec Gemini","Chaque lettre est différente","Il ne te reste qu'à relire"],"lot"],
+["Envoie, étape par étape","Jasmine te dit quoi joindre et où cliquer.",["Coche tes pièces au fur et à mesure","Choisis « Sur leur site » ou « Par mail »","Termine par « C'est envoyé » : ta fleur s'ouvre et la relance est prévue sept jours plus tard"],"app:envoi","e3"],
+["Une réponse arrive ? Dis-le à Jasmine","Elle ne lit pas tes mails, alors touche « J'ai reçu une réponse ».",["Colle le message : elle reconnaît de quoi il s'agit","Ta réponse est déjà écrite, copie-la dans ton mail","Pour un appel, choisis directement ce qui s'est passé"],"reponse"],
+["Fais le point sur tous tes mails","Gemini relève les réponses d'un coup, une ou deux fois par semaine.",["Copie la demande dans Gemini","Rapporte sa réponse : tout se range par entreprise","Regarde aussi tes spams"],"courrier"],
+["Chaque rendez-vous a sa préparation","Un appel, un test, un entretien, une finale : ajoute-les au fur et à mesure.",["Note la date, le lieu et la personne","Après, écris ton bilan : il sert pour l'étape suivante","Le message de remerciement est prêt"],"app:d2","e5"],
 ["Entraîne-toi avant l'entretien","Gemini joue la personne qui recrute.",["Réponds à voix haute avec le micro","Prépare tes réponses aux questions classiques"],"prep"],
+["Un refus ? On le note, puis on avance","À chaque étape, Jasmine a prévu la suite.",["Dis à quelle étape, et la raison si tu la connais","Une réponse polie est prête, pour garder la porte ouverte","Après un entretien, retiens une seule chose à travailler"],"fin:d6"],
+["Comprends où ça bloque","Avec tes candidatures d'avant, même à peu près.",["Avant l'entretien, c'est le tri des dossiers. Après, c'est l'entraînement","Deux ou trois choses à essayer, pas plus","Gemini peut retrouver tes anciennes candidatures, mois par mois"],"bilan"],
 ["Ton téléphone et ton ordinateur se parlent","Commence sur l'un, continue sur l'autre.",["Une fois reliés, tout suit tout seul","« À jour partout » s'affiche en haut quand c'est enregistré","Tes données sont chiffrées : sans ton code, personne ne peut les lire"],"profile","backup"],
 ["De jour comme de nuit","Jasmine s'éclaircit le matin et s'assombrit le soir, pour reposer tes yeux.",["Elle suit aussi le réglage de ton appareil","Touche la lune ou le soleil en haut pour changer","Dans « Profil », « Automatique » la laisse choisir"],"profile","apparence"],
 ["À toi de jouer","Une bonne candidature vaut mieux que dix envoyées à la va-vite. Commence par une offre qui te fait envie.",[],""]

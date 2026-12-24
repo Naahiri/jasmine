@@ -69,6 +69,9 @@ function changerTheme(k){Theme.poser(k);if(view==="profile")document.querySelect
 const CALME=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function fete(n=26){if(CALME)return;const b=document.createElement("div");b.className="fete";b.setAttribute("aria-hidden","true");for(let i=0;i<n;i++){const p=document.createElement("i");p.style.cssText=`left:${Math.random()*100}%;--x:${(Math.random()*160-80).toFixed(0)}px;--r:${(Math.random()*720-360).toFixed(0)}deg;--t:${(2.4+Math.random()*1.8).toFixed(2)}s;--d:${(Math.random()*.7).toFixed(2)}s;--s:${(.6+Math.random()*.9).toFixed(2)};background:${["#fff","#ffc2cc","#e0203c","#f5bd4f"][i%4]}`;b.append(p)}document.body.append(b);setTimeout(()=>b.remove(),5200)}
 function mot(){const s=S.apps.filter(a=>!a.example),T=today(),iv=s.find(a=>a.stage==="interview"&&a.interviewAt?.slice(0,10)>=T),env=s.filter(a=>a.sentAt),sem=env.filter(a=>a.sentAt>=weekStart()).length,j=Math.floor(Date.now()/864e5),au=l=>l[j%l.length];
+ if(s.some(a=>a.accepte))return"Tu as dit oui. Cette branche, c'est toi qui l'as fait fleurir.";
+ if(s.some(a=>a.courrier))return"Une réponse est arrivée. On la regarde ensemble.";
+ if(s.some(a=>a.fin==="refus"&&a.finLe===T))return"Un refus, ça pique. Tu peux t'arrêter là pour aujourd'hui, ta branche t'attend.";
  if(s.some(a=>a.stage==="offer"))return"Une grenade sur ta branche. Prends le temps d'en profiter avant de décider.";
  if(iv)return`Ton entretien${iv.entreprise?" chez "+iv.entreprise:""} approche. Sevan peut t'entraîner dix minutes, à ton rythme.`;
  if(env.some(a=>a.sentAt===T))return"Tu as envoyé une candidature aujourd'hui. Le reste peut attendre demain.";
